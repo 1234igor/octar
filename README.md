@@ -1,6 +1,6 @@
 # OctAR
 
-Text-to-voxel models that generate coloured 3D objects directly as coarse-to-fine octrees, running in a few seconds on a laptop CPU.
+Two 60M-parameter autoregressive transformer models that turn text into coloured 3D voxel objects as coarse-to-fine octrees, running in a few seconds on a laptop CPU.
 
 - **Write-up & interactive 3D viewer:** https://hekecc.com/projects/octar
 - **Weights (Hugging Face):** https://huggingface.co/hekec/octar
