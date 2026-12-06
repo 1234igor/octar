@@ -52,12 +52,12 @@ class Text:
 
 
 def _norm_model(model: str) -> str:
-    m = str(model).lower().strip()
-    if m in ("16", "octar16"):
+    m = str(model).lower().strip().replace("-", "")
+    if m in ("16", "octar16", "octarv116"):
         return "octar16"
-    if m in ("8", "octar8"):
+    if m in ("8", "octar8", "octarv18"):
         return "octar8"
-    raise ValueError(f"Unknown model {model!r}; expected 'octar16' or 'octar8'")
+    raise ValueError(f"Unknown model {model!r}; expected 'OctAR-16' / 'octar16' or 'OctAR-8' / 'octar8'")
 
 
 def load(dir_: str = HERE, model: str = "octar16", dev: str | None = None):
@@ -184,7 +184,7 @@ def write_obj(path: str, occ: np.ndarray, rgb: np.ndarray):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("prompts", nargs="+")
-    ap.add_argument("--model", choices=["octar8", "octar16", "8", "16"], default="octar16")
+    ap.add_argument("--model", default="octar16", help="OctAR-16 / octar16 or OctAR-8 / octar8")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cfg-geo", type=float, default=None)
     ap.add_argument("--cfg-col", type=float, default=None)
