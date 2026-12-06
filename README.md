@@ -52,17 +52,15 @@ Objects are rendered from two opposite sides and classified blindly into 50 cate
 
 ![Judge accuracy across sampling modes and VoxelModel-v1](docs/results.png)
 
-| Model & Mode | Params | Accuracy (300) | Mean Fill |
+| Model | Params | Accuracy (300) | Mean Fill |
 |---|---:|---:|---:|
-| **`OctAR-16` (single draw, default)** | **60.2M** | **46.3%** | **11.7%** |
-| `OctAR-16` (best-of-8 symmetry) | 60.2M | 44.7% | 12.0% |
-| **`OctAR-8` (best-of-8 symmetry, default)** | **60.0M** | **21.0%** | **26.1%** |
-| `OctAR-8` (single draw) | 60.0M | 20.3% | 23.3% |
+| **`OctAR-16` (16³ colour)** | **60.2M** | **46.3%** | **11.7%** |
+| **`OctAR-8` (8³ colour)** | **60.0M** | **20.3%** | **23.3%** |
 | `bench-labs/VoxelModel-v1` (public, 32³ uncoloured) | ~40M | 28.7% | 4.5% |
 | *Real Cap3D 16³ reference* | - | *35.7%* | *10.1%* |
 | *Real Cap3D 8³ reference* | - | *13.7%* | *20.3%* |
 
-*Notes:* `best-of-8 symmetry` generates 8 candidate shapes and colours only the most mirror-symmetric one; `OctAR-16` defaults to single-draw because it is already naturally symmetric and scores higher without reranking. `VoxelModel-v1` outputs 32³ uncoloured occupancy grids, whereas `OctAR-16` and `OctAR-8` output lower-resolution grids with per-voxel colour. Random objects from the Cap3D training set include partial scans and unaligned orientations, whereas the models generate cleaner, canonical shapes.
+*Notes:* `VoxelModel-v1` outputs 32³ uncoloured occupancy grids, whereas `OctAR-16` and `OctAR-8` output lower-resolution grids with per-voxel colour. Random objects from the Cap3D training set include partial scans and unaligned orientations, whereas the models generate cleaner, canonical shapes.
 
 ![Comparison across 8 prompts: VoxelModel-v1 (32³), OctAR-8, and OctAR-16](docs/compare.png)
 
