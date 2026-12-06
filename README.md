@@ -52,15 +52,15 @@ Objects are rendered from two opposite angles and classified blindly into 50 cat
 
 ![Judge accuracy across sampling modes and VoxelModel-v1](docs/results.png)
 
-| Model & Mode | Params | All 50 | 14 Thin | 36 Bulky | Mean Fill |
-|---|---:|---:|---:|---:|---:|
-| **`octar16` (single draw, default)** | **60.2M** | **46.3%** | **38.1%** | **49.5%** | **11.7%** |
-| `octar16` (best-of-8 symmetry) | 60.2M | 44.7% | 39.3% | 46.8% | 12.0% |
-| **`octar8` (best-of-8 symmetry, default)** | **60.0M** | **21.0%** | **21.4%** | **20.8%** | **26.1%** |
-| `octar8` (single draw) | 60.0M | 20.3% | 15.5% | 22.2% | 23.3% |
-| `bench-labs/VoxelModel-v1` (public, 32³ uncoloured) | ~40M | 28.7% | 27.4% | 29.2% | 4.5% |
-| *Real Cap3D 16³ reference* | - | *35.7%* | *27.4%* | *38.9%* | *10.1%* |
-| *Real Cap3D 8³ reference* | - | *13.7%* | *6.0%* | *16.7%* | *20.3%* |
+| Model & Mode | Params | Accuracy (300) | Mean Fill |
+|---|---:|---:|---:|
+| **`octar16` (single draw, default)** | **60.2M** | **46.3%** | **11.7%** |
+| `octar16` (best-of-8 symmetry) | 60.2M | 44.7% | 12.0% |
+| **`octar8` (best-of-8 symmetry, default)** | **60.0M** | **21.0%** | **26.1%** |
+| `octar8` (single draw) | 60.0M | 20.3% | 23.3% |
+| `bench-labs/VoxelModel-v1` (public, 32³ uncoloured) | ~40M | 28.7% | 4.5% |
+| *Real Cap3D 16³ reference* | - | *35.7%* | *10.1%* |
+| *Real Cap3D 8³ reference* | - | *13.7%* | *20.3%* |
 
 ![Comparison across 8 prompts: VoxelModel-v1 (32^3), octar8, and octar16](docs/compare.png)
 
