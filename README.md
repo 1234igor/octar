@@ -48,7 +48,7 @@ For the full training story, ablations, and failure cases, see the [write-up](ht
 
 ## Benchmarks
 
-Objects are rendered from two opposite sides and classified blindly into 50 categories by Qwen3-VL-8B-Instruct across 3 prompt styles ("a chair", "a small chair", "a red chair") and 2 seeds (300 samples per model; 2% chance).
+Objects are rendered from two opposite sides and classified blindly into 50 categories by Qwen3-VL-8B-Instruct across 3 prompt styles ("a chair", "a small chair", "a red chair") and 2 seeds.
 
 ![Judge accuracy across sampling modes and VoxelModel-v1](docs/results.png)
 
