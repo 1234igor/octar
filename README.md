@@ -1,6 +1,6 @@
 # OctAR
 
-Two 60M-parameter autoregressive transformers that generate coloured 3D voxel objects from text as coarse-to-fine octrees. Both run in a few seconds on a laptop CPU with no autoencoder or diffusion step.
+Two 60M-parameter autoregressive transformers that generate coloured 3D voxel objects from text as coarse-to-fine octrees. Both run in a few seconds on a laptop CPU.
 
 - **Write-up & interactive 3D viewer:** https://hekecc.com/projects/octar
 - **Interactive 3D Space:** https://huggingface.co/spaces/hekec/octar
@@ -40,7 +40,7 @@ Most of a 3D voxel grid is empty space (80% at 8³, 90% at 16³). Rather than pr
 2. **Fine 16³ shape (`OctAR-16` only):** each occupied 8³ voxel subdivides into a 2×2×2 child mask at 16³, while empty voxels are skipped.
 3. **Per-voxel colour:** once geometry is complete, colour tokens run over occupied voxels using a 255-colour OKLab palette.
 
-Skipping empty space cuts an average 16³ coloured object from 4,096 cells to ~584 tokens, and separating geometry from colour lets shape and colour use independent CFG scales without bloating volume. The 12-layer, 60M-parameter backbone combines [Block Attention Residuals](https://arxiv.org/abs/2603.15031), [Gated Attention](https://arxiv.org/abs/2505.06708), [Value Residuals](https://arxiv.org/abs/2410.17897), and 3D coordinate RoPE, trained with [Muon](https://arxiv.org/abs/2502.16982).
+Skipping empty space cuts an average 16³ coloured object from 4,096 cells to ~584 tokens, and separating geometry from colour lets shape and colour use independent guidance scales. The 12-layer, 60M-parameter backbone combines [Block Attention Residuals](https://arxiv.org/abs/2603.15031), [Gated Attention](https://arxiv.org/abs/2505.06708), [Value Residuals](https://arxiv.org/abs/2410.17897), and 3D coordinate RoPE, trained with [Muon](https://arxiv.org/abs/2502.16982).
 
 For the full training story, ablations, and failure cases, see the [write-up](https://hekecc.com/projects/octar).
 
@@ -48,7 +48,7 @@ For the full training story, ablations, and failure cases, see the [write-up](ht
 
 ## Benchmarks
 
-Objects are rendered from two opposite sides and classified blindly into 50 categories by Qwen3-VL-8B-Instruct (300 samples per model: 50 categories × 3 prompt styles × 2 seeds; chance is 2%, SE ~2.9 pts).
+Objects are rendered from two opposite sides and classified blindly into 50 categories by Qwen3-VL-8B-Instruct across 3 prompt styles ("a chair", "a small chair", "a red chair") and 2 seeds (300 samples per model; 2% chance).
 
 ![Judge accuracy across sampling modes and VoxelModel-v1](docs/results.png)
 
@@ -62,7 +62,7 @@ Objects are rendered from two opposite sides and classified blindly into 50 cate
 | *Real Cap3D 16³ reference* | - | *35.7%* | *10.1%* |
 | *Real Cap3D 8³ reference* | - | *13.7%* | *20.3%* |
 
-*Note:* `VoxelModel-v1` outputs 32³ uncoloured occupancy grids, whereas `OctAR-16` and `OctAR-8` output lower-resolution grids with per-voxel colour. Random Cap3D reference objects include partial scans and unaligned orientations, while quality weighting and CFG steer generation toward canonical shapes.
+*Notes:* `best-of-8 symmetry` generates 8 candidate shapes and colours only the most mirror-symmetric one; `OctAR-16` defaults to single-draw because it is already naturally symmetric and scores higher without reranking. `VoxelModel-v1` outputs 32³ uncoloured occupancy grids, whereas `OctAR-16` and `OctAR-8` output lower-resolution grids with per-voxel colour. Random objects from the Cap3D training set include partial scans and unaligned orientations, whereas the models generate cleaner, canonical shapes.
 
 ![Comparison across 8 prompts: VoxelModel-v1 (32³), OctAR-8, and OctAR-16](docs/compare.png)
 
